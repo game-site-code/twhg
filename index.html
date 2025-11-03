@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Worlds Hardest Game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: black;
+  }
+  ruffle-embed {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle@latest/ruffle.js"></script>
+<embed src="game.swf"></embed>
+
+<script>
+ // ðŸš« Block access if localStorage key is set to "no"
+ if (localStorage.getItem('access') === 'no') {
+     document.body.innerHTML = `
+         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#111;color:white;font-family:sans-serif;">
+             <h1>Access Denied</h1>
+             <p>You are not allowed to view this page.</p>
+         </div>
+     `;
+     throw new Error('Blocked due to localStorage setting.');
+ }
+</script>
+</html>
